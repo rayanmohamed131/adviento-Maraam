@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adviento de Maraam 🩸🍣</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffc9de;--dot:#ff9fc4;--door:#ff5fa2;--door2:#ff8cbc;--ink:#4a0f2b;--paper:#fff7fb;--tape:#fff3a8;--lock:#d8a0b9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b0e1e;--dot:#4a1a33;--door:#d9438a;--door2:#b83575;--ink:#ffe1ee;--paper:#3d1530;--tape:#8a7a2a;--lock:#6e3a55}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:22px 22px;color:var(--ink);font-family:'Caveat','Comic Sans MS',cursive;font-size:21px;min-height:100vh;padding:18px 14px 40px}
+h1{font-family:'Permanent Marker','Marker Felt',cursive;font-size:clamp(34px,8vw,64px);text-align:center;margin:8px 0 0;transform:rotate(-2deg);line-height:1}
+h1 span{background:var(--door);color:#fff;padding:0 .25em;display:inline-block;transform:rotate(1.5deg)}
+.sub{text-align:center;max-width:560px;margin:12px auto 12px;font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:0 auto}
+@media(min-width:620px){.grid{grid-template-columns:repeat(6,1fr);gap:16px}}
+.door{aspect-ratio:1;border:3px solid var(--ink);border-radius:6px 14px 8px 12px;background:var(--door);color:#fff;font-family:'Permanent Marker',cursive;font-size:clamp(26px,6vw,40px);cursor:pointer;position:relative;box-shadow:3px 4px 0 var(--ink);transition:transform .15s}
+.door:nth-child(3n){background:var(--door2)}
+.door:hover{transform:scale(1.07) rotate(0deg)!important}
+.door.locked{background:var(--lock);color:var(--paper);cursor:not-allowed;box-shadow:2px 2px 0 var(--ink)}
+.door.locked:hover{transform:none!important}
+.door.open{background:var(--paper);color:var(--ink);font-size:clamp(26px,6vw,38px)}
+.door::before{content:"";position:absolute;top:-9px;left:50%;width:34%;height:14px;background:var(--tape);opacity:.9;transform:translateX(-50%) rotate(-4deg)}
+#m{position:fixed;inset:0;background:rgba(60,5,30,.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
+#m.on{display:flex}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:8px 18px 10px 16px;box-shadow:6px 7px 0 var(--ink);max-width:440px;width:100%;padding:22px 22px 18px;position:relative;transform:rotate(-1.2deg);max-height:88vh;overflow:auto}
+.card .n{font-family:'Permanent Marker',cursive;font-size:20px;color:var(--door)}
+.card .e{font-size:54px;line-height:1.1}
+.card h2{font-family:'Permanent Marker',cursive;font-size:26px;margin:4px 0 8px;font-weight:400}
+.card p{margin:0;font-size:24px;line-height:1.15}
+.x{position:absolute;top:6px;right:12px;background:none;border:0;font-size:34px;color:var(--ink);cursor:pointer;font-family:inherit}
+.foot{text-align:center;margin-top:28px;font-size:19px;opacity:.85}
+</style>
+</head>
+<body>
+<h1>Adviento de <span>Maraam</span></h1>
+<p class="sub">24 puertas. 0 euros gastados. 100% intensidad. Una puerta al día y sin hacer trampas, que te conozco 👀</p>
+<div class="grid" id="g"></div>
+<p class="foot">hecho con cariño y cero presupuesto 💗<br>(si algo no te hace gracia, culpa a Klaus)</p>
+<div id="m"><div class="card" id="cd"><button class="x" id="cl" aria-label="Cerrar">×</button>
+<div class="single"><div class="n" id="mn"></div><div class="e" id="me"></div><h2 id="mt"></h2><p id="mp"></p></div>
+</div></div>
+<script>
+var D=[
+["💗","Puerta 1: la más bonita","Tienes 24 puertas y esta es la única con aviso: eres de las mejores personas que conozco y este calendario es mi forma de decírtelo sin ponerme moñas. Mañana, puerta 2. Vuelve."],
+["🍣","Sushi imaginario","Hoy te regalo un sushi imaginario: 0 calorías, 0 euros y sabe a lo que tú quieras. Lo mejor es que no hay que compartir, así que el último nigiri es tuyo."],
+["😒","Aviso oficial","Dato científico: tardas más en abrir esta puerta que en contestar un mensaje. Y mira que contestas poco. Lo he puesto a propósito. Mañana, puerta 4. Vuelve."],
+["🥹","Compensación inmediata","Perdón por ayer. Bueno, no, pero te quiero igual. Eres la persona a la que le contaría un secreto sabiendo que lo comentaría con tres personas más. Y aun así se lo contaría."],
+["💅","Horóscopo vampírico","Hoy tu intensidad está a nivel Damon cuando Elena no le contesta. Las estrellas dicen: deja el móvil y no muerdas a nadie. Mañana, puerta 6. Vuelve."],
+["🚗","¿Qué coche eres?","Eres el coche de Fermín: parece que solo va a por el pan, pero lleva doble vida y un secreto en el maletero. Eso sí, llegas siempre tarde, como un coche viejo en una cuesta."],
+["🔥","Quiz de El Internado","¿Dónde estaba la entrada a los pasadizos? En una chimenea. Si no lo sabías, devuelve el carné de fan. Si lo sabías, 10 puntos. Mañana, puerta 8. Vuelve."],
+["😈","Plan maquiavélico","Klaus montaba planes elaboradísimos para vengarse. Tú montas un drama de seis capítulos por llegar tarde a clase. Mismo nivel, la verdad."],
+["🫶","Lo que de verdad pienso","Aunque te lo diga poco: eres de esas personas que hacen que todo sea más fácil, más divertido y bastante menos aburrido. Tienes mucha intensidad, sí, pero también un corazón enorme. Me alegra un montón tenerte cerca. Mañana, puerta 10. Vuelve."],
+["🤗","Abrazo virtual","Abrazo enviado con éxito. No hace falta devolverlo, pero si lo haces, nadie te va a juzgar."],
+["🏎️","Reto: coche feo","Hazle una foto al coche más feo que veas hoy y mándamela. Gana el que dé más pena. Premio: un \"JAJAJAJA\" mío de reconocimiento oficial. Mañana, puerta 12. Vuelve."],
+["🧄","Cosas de verbena","Hoy lleva verbena encima, por si se te acerca alguien con ojos raros y te quiere hipnotizar para quedar a las 8 de la mañana. Esa eres tú un lunes."],
+["💍","El anillo de día","Los vampiros llevan anillo para que no les dé el sol. Tú necesitas uno contra la ansiedad de \"¿por qué no me contesta?\". Se llama modo silencio. Mañana, puerta 14. Vuelve."],
+["👑","Caroline Forbes y tú","Caroline quería ser reina de todo y la entiendo. Hoy te corono reina de tu vida. Corona imaginaria, rosa, obviamente. Eso sí, la de modestia no te la doy."],
+["🏆","Vale por ganar una discusión","Te doy la razón en una discusión aunque no la tengas. Válido solo una vez y no sirve si hay cotilleo de por medio. Mañana, puerta 16. Vuelve."],
+["🎭","¿Qué personaje eres?","Resultado: 40% Bonnie (la bruja que lo arregla todo), 40% Caroline en modo drama y 20% alguien llorando en un pasadizo."],
+["🧬","Tu spin-off","The Vampire Diaries tuvo su spin-off y tú mereces el tuyo: \"Maraam: Los Orígenes de la Intensidad\". Estreno: cada día, sin descanso. Mañana, puerta 18. Vuelve."],
+["🏅","Ranking oficial de Maraam","Cosas que haces mejor que nadie: 1) Llegar justo a todo. 2) Decir \"ya voy\" desde el sofá. 3) Opinar de todo con una seguridad impresionante. 4) Salvar cualquier plan malo con tu cara de \"yo no he sido\"."],
+["🎟️","Vale por una excusa perfecta","Úsala una vez para librarte de un plan que no te apetece. Yo te cubro con cara de pena. Condición: tienes que decir \"mi amigo me necesita\" con voz dramática. Mañana, puerta 20. Vuelve."],
+["🥢","Reto: dibuja tu sushi","Dibuja tu sushi ideal en el primer papel que veas. Si queda feo, es \"arte de autor\". Si queda bien mándame foto."],
+["🛣️","Reto: canción en el coche","Si hoy te subes a un coche, pon tu canción a todo volumen y canta como si nadie te oyera. Spoiler: te oyen, y a los cristales no les hace gracia. Mañana, puerta 22. Vuelve."],
+["💌","Carta de Damon","Mi querida Maraam: llevo más de 160 años esperando a alguien tan loca como tú. Contigo he sentido miedo, vergüenza ajena, risas y un estrés que ni en la peste negra. Firmado: tu vampiro favorito."],
+["💬","Vale por un \"estoy colapsada\"","Me mandas un \"estoy colapsada\" a cualquier hora y te respondo con un meme. Incluso un domingo. Incluso en Navidad. Mañana, puerta 24: la última. Vuelve."],
+["🎄","Feliz Navidad, intensa","Eres muchísimo y por eso me encantas. Nunca había sentido tantas emociones por una mujer: miedo, estrés, vergüenza ajena, risa floja, ataques de ternura, ganas de esconderme y ganas de abrazarte. Gracias por abrir las 24 puertas sin olvidarte de ninguna. Hazle una captura a esta pantalla y mándamela con un corazón. Te quiero, loca 💗"]
+];
+var order=[5,17,2,22,9,13,0,20,7,15,3,11,23,6,19,1,12,21,8,16,4,10,18,14];
+var g=document.getElementById('g'),opened={};
+try{opened=JSON.parse(localStorage.getItem('adv-maraam')||'{}')}catch(e){}
+function ok(n){return new Date()>=new Date(2026,11,n)}
+function save(){try{localStorage.setItem('adv-maraam',JSON.stringify(opened))}catch(e){}}
+function show(cls){document.getElementById('cd').className='card'+(cls?' '+cls:'');document.getElementById('m').className='on'}
+function draw(){
+g.innerHTML='';
+order.forEach(function(i,k){
+var n=i+1,b=document.createElement('button');
+b.className='door'+(ok(n)?'':' locked')+(opened[n]?' open':'');
+b.style.transform='rotate('+(((k*37)%7)-3)+'deg)';
+b.textContent=opened[n]?D[i][0]:n;
+b.onclick=function(){
+if(!ok(n)){b.textContent='🔒 '+n;setTimeout(function(){b.textContent=n},900);return}
+opened[n]=1;save();
+document.getElementById('mn').textContent='Puerta '+n;
+document.getElementById('me').textContent=D[i][0];
+document.getElementById('mt').textContent=D[i][1];
+document.getElementById('mp').textContent=D[i][2];
+show('');draw()};
+g.appendChild(b)})}
+document.getElementById('cl').onclick=function(){document.getElementById('m').className=''};
+document.getElementById('m').onclick=function(e){if(e.target===this)this.className=''};
+draw();
+</script>
+</body>
+</html>
